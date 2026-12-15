@@ -1,3 +1,0 @@
-<template>
-  Contests Page
-</template>

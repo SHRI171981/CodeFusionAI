@@ -2,12 +2,9 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import AboutView from '@/views/AboutView.vue'
 import ChatView from '@/views/ChatView.vue'
-import DiscussView from '@/views/DiscussView.vue'
 import ProfileView from '@/views/ProfileView.vue'
 import QuestionView from '@/views/QuestionView.vue'
-import ConstestView from '@/views/ConstestView.vue'
 import NotFound from '@/views/NotFound.vue'
-import TrialView from '@/views/TrialView.vue'
 import QuestionDetailsView from '@/views/QuestionDetailsView.vue'
 import LoginView from '@/views/LoginView.vue'
 import SignupView from '@/views/SignupView.vue'
@@ -40,18 +37,6 @@ const router = createRouter({
       meta: {requiresAuth: true}
     },
     {
-      path: '/discuss',
-      name: 'discuss',
-      component: DiscussView,
-      meta: {requiresAuth: true}
-    },
-    {
-      path: '/contests',
-      name: 'contests',
-      component: ConstestView,
-      meta: {requiresAuth: true}
-    },
-    {
       path: '/chat',
       name: 'chat',
       component: ChatView,
@@ -74,10 +59,6 @@ const router = createRouter({
       component: SignupView,
     },
     {
-      path:'/trial',
-      component:TrialView
-    },
-    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: NotFound,
@@ -91,7 +72,6 @@ router.beforeEach((to, from, next) => {
   const isAuthenticated = !!token;
 
   if (to.meta.requiresAuth && !isAuthenticated) {
-    alert('Please login to access this page.');
     next('/login');
   } else {
     next();
