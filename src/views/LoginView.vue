@@ -11,9 +11,9 @@
         <SingleCard class="p-0">
             <input
                 v-model="email"
-                type="email"
+                type="text"
                 class="w-full p-2 bg-inherit border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Email"
+                placeholder="Email or username"
                 required
             >
         </SingleCard>
@@ -28,6 +28,9 @@
             >
         </SingleCard>
 
+        <p v-if="notice" class="text-sm text-green-600 text-center">{{ notice }}</p>
+        <p v-if="errorMessage" class="text-sm text-red-500 text-center">{{ errorMessage }}</p>
+
         <ButtonComp class="w-full">
           Login
         </ButtonComp>
@@ -37,6 +40,9 @@
           <button @click="toggleForm" class="text-blue-500 hover:underline">
             Sign Up
           </button>
+      </p>
+      <p class="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
+          Want a quick look? Log in with <strong>test</strong> / <strong>1234</strong>
       </p>
     </MultiCard>
   </div>
@@ -48,13 +54,16 @@ import LogoComp from '@/components/UI/LogoComp.vue';
 import MultiCard from '@/components/UI/MultiCard.vue';
 import SingleCard from '@/components/UI/SingleCard.vue';
 import apiClient from '@/api/axios';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import { ref } from 'vue';
 
 const router = useRouter();
+const route = useRoute();
 
 const email = ref('');
 const password = ref('');
+const errorMessage = ref('');
+const notice = route.query.registered ? 'Account created. Please log in.' : '';
 
 const toggleForm = () => {
   router.push('/sign-up');
@@ -68,6 +77,7 @@ const handleLogin = async () => {
   formData.append('scope', '');
   formData.append('client_id', '');
   formData.append('client_secret', '');
+  errorMessage.value = '';
   try{
     console.log('Logging in with:', formData);
     const response = await apiClient.post('/login/', formData);
@@ -76,14 +86,13 @@ const handleLogin = async () => {
       localStorage.setItem('access_token', access_token);
       localStorage.setItem('user_id', user_id);
       localStorage.setItem('token_type', token_type);
-      alert('Login Successful!');
       router.push('/');
     } else {
-      console.error('Signup failed: ', response.data);
+      errorMessage.value = 'Could not log in. Please try again.';
     }
   }
   catch(error){
-    console.error('Error during signup:', error);
+    errorMessage.value = error.response?.data?.detail || 'Could not reach the server. Please try again.';
   }
 }
 </script>
