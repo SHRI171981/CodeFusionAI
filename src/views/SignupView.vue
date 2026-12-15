@@ -56,6 +56,8 @@
           />
         </SingleCard>
 
+        <p v-if="errorMessage" class="text-sm text-red-500 text-center">{{ errorMessage }}</p>
+
         <ButtonComp class="w-full"> Sign Up </ButtonComp>
       </form>
       <p class="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
@@ -82,12 +84,18 @@ const email = ref('')
 const phone = ref('')
 const password = ref('')
 const confirmPassword = ref('')
+const errorMessage = ref('')
 
 const toggleForm = () => {
   router.push('/login')
 }
 
 const handleSignup = async () => {
+  errorMessage.value = ''
+  if (password.value !== confirmPassword.value) {
+    errorMessage.value = 'Passwords do not match.'
+    return
+  }
   const userData = {
     name: name.value,
     email: email.value,
@@ -98,14 +106,13 @@ const handleSignup = async () => {
     console.log('Signing up with:', userData);
     const response = await apiClient.post('/user/', userData);
     if(response.status === 201){
-      alert('Signup successful! Please login.');
-      router.push('/login');
+      router.push({ path: '/login', query: { registered: '1' } });
     } else {
-      console.error('Signup failed: ', response.data);
+      errorMessage.value = 'Could not sign up. Please try again.';
     }
   }
   catch(error){
-    console.error('Error during signup:', error);
+    errorMessage.value = error.response?.data?.detail || 'Could not reach the server. Please try again.';
   }
 }
 </script>

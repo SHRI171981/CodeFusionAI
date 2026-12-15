@@ -14,12 +14,6 @@
       <RouterLink :to="{name:'questions'}" active-class="active">
         <NavItem -name="Questions"/>
       </RouterLink>
-      <RouterLink :to="{name:'discuss'}" active-class="active">
-        <NavItem -name="Discuss"/>
-      </RouterLink>
-      <RouterLink :to="{name:'contests'}" active-class="active">
-        <NavItem -name="Contests"/>
-      </RouterLink>
       <RouterLink :to="{name:'chat'}" active-class="active">
         <NavItem -name="Chat"/>
       </RouterLink>

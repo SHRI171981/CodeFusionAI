@@ -54,7 +54,7 @@
               <h2 class="text-center">
                 AI Review
               </h2>
-              <div v-html="renderedMarkdown" class=" prose-dark dark:prose-light"></div>
+              <div v-html="renderedMarkdown" class="markdown-body"></div>
             </MultiCard>
           </pane>
         </splitpanes>
@@ -111,7 +111,7 @@ const handleRun = async () => {
   console.log(msg)
   try {
     const payload = {
-      user_id: 2,           // Example user_id
+      user_id: parseInt(localStorage.getItem('user_id')),
       message: msg
     };
 

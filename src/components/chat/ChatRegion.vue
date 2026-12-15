@@ -3,7 +3,7 @@
     <div v-if="!loadingSelection" class="h-full">
       <div v-if="selectedChat && selectedChat.length > 0">
         <ChatPair v-for="chat in selectedChat" :key="chat.id" :role="chat.role">
-            <div v-html="marked.parse(chat.message)" class=" prose-dark dark:prose-light"></div>
+            <div v-html="marked.parse(chat.message)" class="markdown-body"></div>
         </ChatPair>
         <LoadingResponse v-if="loadingResponse"/>
       </div>
