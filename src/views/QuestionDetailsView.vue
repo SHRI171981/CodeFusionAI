@@ -54,7 +54,7 @@
               <h2 class="text-center">
                 AI Review
               </h2>
-              <div v-html="renderedMarkdown" class=" prose-dark dark:prose-light"></div>
+              <div v-html="renderedMarkdown" class="markdown-body"></div>
             </MultiCard>
           </pane>
         </splitpanes>
